@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just for fun, not real</title>
+    <style>
+        :root { --primary: #ff4b2b; --neon: #00f2ff; --bg: #0d0d0d; }
+        body { background: var(--bg); color: white; font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
+        
+        .id-box { background: #1a1a1a; padding: 25px; border-radius: 15px; margin-bottom: 30px; width: 90%; max-width: 500px; text-align: center; border: 2px solid #333; box-shadow: 0 0 20px rgba(255, 75, 43, 0.2); }
+        .id-box input { width: 85%; padding: 15px; border-radius: 8px; border: 2px solid #444; background: #000; color: #00ff00; font-size: 24px; font-weight: bold; text-align: center; outline: none; }
+        
+        /* Grid 10 khung ảnh */
+        .container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1100px; width: 100%; }
+        @media (min-width: 768px) { .container { grid-template-columns: repeat(5, 1fr); } }
+
+        .item-card { position: relative; background: #1a1a1a; border-radius: 12px; padding: 8px; cursor: pointer; border: 3px solid transparent; transition: 0.3s; overflow: hidden; animation: neonBorder 5s infinite; }
+        @keyframes neonBorder { 0%, 100% { border-color: red; box-shadow: 0 0 10px red; } 33% { border-color: cyan; box-shadow: 0 0 10px cyan; } 66% { border-color: lime; box-shadow: 0 0 10px lime; } }
+        
+        .item-card.selected { border: 4px solid white !important; box-shadow: 0 0 30px white !important; transform: scale(1.08); animation: none; z-index: 10; }
+        
+        /* CSS ẢNH ĐƯỢC CẬP NHẬT ĐỂ HIỂN THỊ ĐẦY ĐỦ */
+        .item-card img { 
+            width: 100%; 
+            height: 180px; 
+            object-fit: contain; /* THAY ĐỔI TỪ cover THÀNH contain ĐỂ NHÌN THẤY HẾT */
+            border-radius: 8px; 
+            background: #222; 
+            display: block; 
+        }
+        .item-name { font-size: 14px; text-align: center; margin-top: 10px; font-weight: bold; color: #fff; text-transform: uppercase; }
+
+        .buy-btn { margin: 40px 0; padding: 20px 80px; background: linear-gradient(45deg, #ff416c, #ff4b2b); border: none; color: white; font-weight: bold; border-radius: 50px; cursor: pointer; font-size: 18px; box-shadow: 0 5px 20px rgba(255, 65, 108, 0.5); text-transform: uppercase; transition: 0.3s; }
+        .buy-btn:hover { transform: scale(1.1); }
+
+        /* Loader & Popup */
+        #loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; }
+        .spinner { border: 6px solid #333; border-top: 6px solid var(--primary); border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        #popup { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 1001; }
+        .popup-content { background: #222; padding: 40px; border-radius: 20px; text-align: center; border: 3px solid var(--neon); width: 85%; max-width: 400px; box-shadow: 0 0 40px var(--neon); }
+    </style>
+</head>
+<body>
+
+    <h1 style="color: var(--primary); text-shadow: 0 0 10px red;">Just for fun, not real</h1>
+
+    <div class="id-box">
+        <p style="margin-bottom: 15px; font-weight: bold; color: #aaa;"> 1: Hi hi</p>
+        <input type="number" id="userId" placeholder="Just for fun, not real">
+    </div>
+
+    <p style="margin-bottom: 20px; font-weight: bold;"> DEMO</p>
+
+    <div class="container">
+        <div class="item-card" onclick="selectItem(this)">
+            <img src="https://i.postimg.cc/dtDR53D7/Screenshot-2026-03-22-15-10-42-02.jpg" alt="Vật phẩm 1">
+            <div class="item-name">Click</div>
+        </div>
+
+        <div class="item-card" onclick="selectItem(this)">
+            <img src="https://i.postimg.cc/dDMBT61P/Screenshot-2026-03-23-09-26-27-61.jpg" alt="Vật phẩm 2">
+            <div class="item-name">Click</div>
+        </div>
+
+        <div class="item-card" onclick="selectItem(this)">
+            <img src="https://i.postimg.cc/k5VKyp4m/Screenshot-2026-03-22-15-24-40-23.jpg" alt="Vật phẩm 3">
+            <div class="item-name">Click</div>
+        </div>
+
+        <div class="item-card" onclick="selectItem(this)">
+            <img src="https://i.postimg.cc/j54V3vgM/Screenshot-2026-03-22-15-20-39-11.jpg" alt="Vật phẩm 4">
+            <div class="item-name">Click</div>
+        </div>
+
+        <div class="item-card" onclick="selectItem(this)">
+            <img src="https://i.postimg.cc/zD4wP5WY/1D167776-B7C2-4353-B857-ECD76C4FE961.png" alt="Vật phẩm 5">
+            <div class="item-name">Click</div>
+        </div>
+
+        <div class="item-card" onclick="selectItem(this)">
+            <img src="https://i.postimg.cc/vZrYJmwY/Messenger-creation-76FE18D5-D5D6-40C4-8949-5DC5894EAE85.jpg" alt="Vật phẩm 6">
+            <div class="item-name">Click</div>
+        </div>
+
+        <div class="item-card" onclick="selectItem(this)">
+            <img src="https://i.postimg.cc/L83TnzFV/Screenshot-2026-03-22-15-13-20-94.jpg" alt="Vật phẩm 7">
+            <div class="item-name">Click</div>
+        </div>
+
+        <div class="item-card" onclick="selectItem(this)">
+            <img src="https://i.postimg.cc/k5VKyp4m/Screenshot-2026-03-22-15-24-40-23.jpg" alt="Vật phẩm 8">
+            <div class="item-name">Click</div>
+        </div>
+
+        <div class="item-card" onclick="selectItem(this)">
+            <img src="https://i.postimg.cc/QtxhcRSV/Anh-skin-sung-free-fire-lv7-ngau.jpg" alt="Vật phẩm 9">
+            <div class="item-name">Click</div>
+        </div>
+
+        <div class="item-card" onclick="selectItem(this)">
+            <img src="https://i.postimg.cc/gJVRTpc4/Screenshot-2026-03-23-09-30-15-44.jpg" alt="Vật phẩm 10">
+            <div class="item-name">Click</div>
+        </div>
+    </div>
+
+    <button class="buy-btn" onclick="startProcess()">Open</button>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <p style="color: var(--neon); font-weight: bold; letter-spacing: 2px;">You men SERVER DEMO...</p>
+    </div>
+
+    <div id="popup"]>
+        <div class="popup-content">
+            <h2 style="color: #00ff00; margin-top: 0;">🎉 WOW! 🎉</h2>
+            <p>I love you!</p>
+            <p> Name: <span id="finalId" style="color: var(--neon); font-size: 24px; font-weight: bold;"></span></p>
+            <p style="color: #888; font-size: 13px; margin-top: 15px;">Okay 24house.</p>
+            <button onclick="location.reload()" style="margin-top: 20px; padding: 12px 30px; background: white; border: none; font-weight: bold; border-radius: 5px; cursor: pointer;">Off</button>
+        </div>
+    </div>
+
+    <script>
+        function selectItem(el) { el.classList.toggle('selected'); }
+        
+        function startProcess() {
+            let id = document.getElementById('userId').value;
+            let items = document.querySelectorAll('.selected').length;
+            
+            if(!id) { alert("Vui lòng nhập ID trước!"); return; }
+            if(items === 0) { alert("Vui lòng chọn ít nhất 1 món quà!"); return; }
+            
+            // Hiện Loader 2 giây
+            document.getElementById('loader').style.display = 'flex';
+            
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('finalId').innerText = id;
+                document.getElementById('popup').style.display = 'flex';
+            }, 2000); // Load đúng 2 giây
+        }
+    </script>
+</body>
+</html>
